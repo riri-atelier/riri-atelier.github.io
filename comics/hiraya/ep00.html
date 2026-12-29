@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>第0話「だれもいない日の、お留守番」｜平屋にすむひと｜Riri Atelier</title>
+    <meta
+      name="description"
+      content="『平屋にすむひと』第0話「だれもいない日の、お留守番」（モノクロ全10ページ・右開き見開き対応）。誰もいない静かな朝の平屋で過ごす、小さな留守番係の一日。"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Riri Atelier" />
+    <meta property="og:title" content="『平屋にすむひと』第0話「だれもいない日の、お留守番」" />
+    <meta
+      property="og:description"
+      content="誰もいない静かな朝の平屋で過ごす、小さな留守番係の一日。（全10ページ・右開き見開き対応）"
+    />
+    <meta property="og:url" content="https://riri-atelier.github.io/comics/hiraya/ep00.html" />
+    <meta property="og:image" content="https://riri-atelier.github.io/assets/hiraya/ep00/ogp.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@riri_arekore" />
+    <link rel="icon" type="image/png" href="../../favicon.png" />
+    <style>
+      :root {
+        --bg: #f4f0ea;
+        --paper: #fffdfa;
+        --stage: #2b2725;
+        --ink: #332d2b;
+        --ink-soft: #5f5550;
+        --ink-muted: #847870;
+        --accent: #1d8e94;
+        --accent-soft: #e6f5f5;
+        --border: #e4ddd3;
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+          "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic",
+          "Noto Sans JP", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Top Bar */
+      .topbar {
+        background: var(--paper);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .topbar-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .crumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      .crumb a {
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+
+      .crumb strong {
+        color: var(--ink);
+        font-size: 14px;
+      }
+
+      .mode-group {
+        display: inline-flex;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px;
+        gap: 2px;
+      }
+
+      .mode-btn {
+        border: 0;
+        background: transparent;
+        color: var(--ink-soft);
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .mode-btn[aria-pressed="true"] {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      /* Reader Stage */
+      .reader-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 18px 16px 48px;
+      }
+
+      .hint-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+        font-size: 12.5px;
+        color: var(--ink-muted);
+        flex-wrap: wrap;
+      }
+
+      .stage {
+        background: var(--stage);
+        border-radius: var(--radius);
+        padding: 18px 14px;
+        box-shadow: 0 14px 36px rgba(34, 29, 27, 0.16);
+        position: relative;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .spread-frame {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        margin: 0 auto;
+        max-width: 1080px;
+      }
+
+      .book {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        gap: 0;
+        background: #ffffff;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+        position: relative;
+        max-width: 100%;
+      }
+
+      .page-slot {
+        position: relative;
+        flex: 0 1 520px;
+        background: #ffffff;
+        line-height: 0;
+      }
+
+      .page-slot img {
+        display: block;
+        width: 100%;
+        max-height: 760px;
+        object-fit: contain;
+      }
+
+      /* Subtle spine gutter shadow for spread mode */
+      .book.is-spread .page-slot.is-left::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 24px;
+        pointer-events: none;
+        background: linear-gradient(to left, rgba(20, 16, 14, 0.18), rgba(20, 16, 14, 0));
+      }
+
+      .book.is-spread .page-slot.is-right::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 24px;
+        pointer-events: none;
+        background: linear-gradient(to right, rgba(20, 16, 14, 0.14), rgba(20, 16, 14, 0));
+      }
+
+      .book.is-single .page-slot {
+        flex: 0 1 560px;
+      }
+
+      /* Click zones (RTL: left side = next, right side = prev) */
+      .tap-zone {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 44%;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+        z-index: 3;
+      }
+
+      .tap-next {
+        left: 0;
+      }
+
+      .tap-prev {
+        right: 0;
+      }
+
+      .tap-zone:disabled {
+        cursor: default;
+      }
+
+      /* Controls */
+      .controls {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 8px 16px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .nav-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .nav-btn:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+
+      .page-meter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .dots {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        direction: rtl;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1px solid #bfb5aa;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      .dot.is-active {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      /* Vertical Scroll Mode */
+      .vertical-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .vertical-item {
+        width: 100%;
+        max-width: 720px;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(51, 45, 43, 0.08);
+      }
+
+      .vertical-item img {
+        width: 100%;
+        display: block;
+      }
+
+      .vertical-label {
+        padding: 6px 12px;
+        font-size: 12px;
+        color: var(--ink-muted);
+        text-align: right;
+        border-top: 1px solid var(--border);
+      }
+
+      /* End / Info Card */
+      .afterword {
+        margin-top: 26px;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .afterword h1 {
+        margin: 0 0 4px;
+        font-size: 17px;
+      }
+
+      .afterword p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+
+      .afterword-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn-link {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .btn-link:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 720px) {
+        .reader-wrap {
+          padding: 12px 10px 40px;
+        }
+        .stage {
+          padding: 10px 8px;
+        }
+        .controls {
+          padding: 10px;
+        }
+        .page-meter {
+          order: 3;
+          width: 100%;
+          justify-content: center;
+          padding-top: 4px;
+        }
+        .nav-btn {
+          padding: 8px 14px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="crumb" aria-label="パンくずリスト">
+          <a href="../../index.html">Riri Atelier</a>
+          <span>/</span>
+          <a href="index.html">平屋にすむひと</a>
+          <span>/</span>
+          <strong>第0話「だれもいない日の、お留守番」</strong>
+        </nav>
+
+        <div class="mode-group" role="group" aria-label="表示モード切替">
+          <button type="button" class="mode-btn" data-mode="spread" aria-pressed="true">見開き</button>
+          <button type="button" class="mode-btn" data-mode="single" aria-pressed="false">1ページ</button>
+          <button type="button" class="mode-btn" data-mode="vertical" aria-pressed="false">縦読み</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="reader-wrap">
+      <div class="hint-bar" id="hintBar">
+        <span>右開き（右ページ → 左ページの順に読みます）</span>
+        <span id="hintKey">画面の左側クリック・←キーで次へ進みます</span>
+      </div>
+
+      <!-- Spread / Single Paged Reader -->
+      <section id="pagedView" aria-label="漫画リーダー">
+        <div class="stage" id="stage">
+          <div class="spread-frame">
+            <div class="book is-spread" id="book">
+              <div class="page-slot is-left" id="leftSlot">
+                <img id="leftImg" src="../../assets/hiraya/ep00/p02.webp" alt="2ページ目" />
+              </div>
+              <div class="page-slot is-right" id="rightSlot">
+                <img id="rightImg" src="../../assets/hiraya/ep00/p01.webp" alt="1ページ目" />
+              </div>
+            </div>
+            <button type="button" class="tap-zone tap-next" id="tapNext" aria-label="次のページへ"></button>
+            <button type="button" class="tap-zone tap-prev" id="tapPrev" aria-label="前のページへ"></button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="nav-btn" id="nextBtn">← 次のページ</button>
+          <div class="page-meter">
+            <span id="pageLabel">1–2 / 10</span>
+            <div class="dots" id="dots" aria-label="ページジャンプ"></div>
+          </div>
+          <button type="button" class="nav-btn" id="prevBtn">前のページ →</button>
+        </div>
+      </section>
+
+      <!-- Vertical Scroll View -->
+      <section id="verticalView" class="vertical-stack" hidden aria-label="縦読み表示"></section>
+
+      <section class="afterword" aria-label="作品案内">
+        <div>
+          <h1>『平屋にすむひと』第0話「だれもいない日の、お留守番」</h1>
+          <p>誰もいない静かな朝の平屋で過ごす、小さな留守番係の一日を描いた全10ページのプロローグです。</p>
+        </div>
+        <div class="afterword-links">
+          <a class="btn-link" href="index.html">話数一覧へ</a>
+          <a class="btn-link" href="../../index.html">玄関へ戻る</a>
+          <a class="btn-link" href="https://x.com/riri_arekore" target="_blank" rel="noopener noreferrer">X (@riri_arekore)</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const TOTAL = 10;
+        const pages = Array.from({ length: TOTAL }, (_, i) => ({
+          num: i + 1,
+          src: `../../assets/hiraya/ep00/p${String(i + 1).padStart(2, "0")}.webp`,
+          alt: `『平屋にすむひと』第0話 ${i + 1}ページ目`,
+        }));
+
+        const pagedView = document.getElementById("pagedView");
+        const verticalView = document.getElementById("verticalView");
+        const hintBar = document.getElementById("hintBar");
+        const book = document.getElementById("book");
+        const leftSlot = document.getElementById("leftSlot");
+        const rightSlot = document.getElementById("rightSlot");
+        const leftImg = document.getElementById("leftImg");
+        const rightImg = document.getElementById("rightImg");
+        const pageLabel = document.getElementById("pageLabel");
+        const dotsEl = document.getElementById("dots");
+        const nextBtn = document.getElementById("nextBtn");
+        const prevBtn = document.getElementById("prevBtn");
+        const tapNext = document.getElementById("tapNext");
+        const tapPrev = document.getElementById("tapPrev");
+        const stage = document.getElementById("stage");
+        const modeBtns = Array.from(document.querySelectorAll(".mode-btn"));
+
+        let mode = window.innerWidth >= 760 ? "spread" : "single";
+        let currentPage = 1; // 1-indexed
+        let verticalBuilt = false;
+
+        function parseHash() {
+          const m = /^#p(\d+)$/i.exec(window.location.hash || "");
+          if (!m) return null;
+          const n = Number(m[1]);
+          return n >= 1 && n <= TOTAL ? n : null;
+        }
+
+        function setHash(pageNum) {
+          try {
+            history.replaceState(null, "", `#p${pageNum}`);
+          } catch (_) {}
+        }
+
+        function normalizePage(n) {
+          const clamped = Math.max(1, Math.min(TOTAL, n));
+          if (mode === "spread") {
+            return clamped % 2 === 0 ? clamped - 1 : clamped;
+          }
+          return clamped;
+        }
+
+        function buildVertical() {
+          if (verticalBuilt) return;
+          const frag = document.createDocumentFragment();
+          pages.forEach((p) => {
+            const fig = document.createElement("figure");
+            fig.className = "vertical-item";
+            fig.id = `vp${p.num}`;
+            fig.style.margin = "0";
+            const img = document.createElement("img");
+            img.src = p.src;
+            img.alt = p.alt;
+            img.loading = p.num <= 2 ? "eager" : "lazy";
+            const cap = document.createElement("figcaption");
+            cap.className = "vertical-label";
+            cap.textContent = `${p.num} / ${TOTAL}`;
+            fig.appendChild(img);
+            fig.appendChild(cap);
+            frag.appendChild(fig);
+          });
+          verticalView.appendChild(frag);
+          verticalBuilt = true;
+        }
+
+        function renderDots() {
+          dotsEl.innerHTML = "";
+          const count = mode === "spread" ? Math.ceil(TOTAL / 2) : TOTAL;
+          const activeIndex = mode === "spread" ? Math.floor((currentPage - 1) / 2) : currentPage - 1;
+          for (let i = 0; i < count; i++) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "dot" + (i === activeIndex ? " is-active" : "");
+            const target = mode === "spread" ? i * 2 + 1 : i + 1;
+            b.title = mode === "spread" ? `${target}–${Math.min(TOTAL, target + 1)}ページ` : `${target}ページ`;
+            b.setAttribute("aria-label", b.title);
+            b.addEventListener("click", () => goTo(target));
+            dotsEl.appendChild(b);
+          }
+        }
+
+        function render() {
+          modeBtns.forEach((btn) => {
+            btn.setAttribute("aria-pressed", String(btn.dataset.mode === mode));
+          });
+
+          if (mode === "vertical") {
+            buildVertical();
+            pagedView.hidden = true;
+            verticalView.hidden = false;
+            hintBar.hidden = true;
+            const targetEl = document.getElementById(`vp${currentPage}`);
+            if (targetEl && currentPage > 1) {
+              targetEl.scrollIntoView({ behavior: "instant", block: "start" });
+            }
+            return;
+          }
+
+          pagedView.hidden = false;
+          verticalView.hidden = true;
+          hintBar.hidden = false;
+          currentPage = normalizePage(currentPage);
+
+          if (mode === "spread") {
+            book.classList.add("is-spread");
+            book.classList.remove("is-single");
+            const rPage = pages[currentPage - 1];
+            const lPage = pages[currentPage] || null;
+            rightSlot.hidden = false;
+            rightImg.src = rPage.src;
+            rightImg.alt = rPage.alt;
+            if (lPage) {
+              leftSlot.hidden = false;
+              leftImg.src = lPage.src;
+              leftImg.alt = lPage.alt;
+              pageLabel.textContent = `${rPage.num}–${lPage.num} / ${TOTAL}`;
+            } else {
+              leftSlot.hidden = true;
+              pageLabel.textContent = `${rPage.num} / ${TOTAL}`;
+            }
+          } else {
+            book.classList.remove("is-spread");
+            book.classList.add("is-single");
+            const p = pages[currentPage - 1];
+            leftSlot.hidden = true;
+            rightSlot.hidden = false;
+            rightImg.src = p.src;
+            rightImg.alt = p.alt;
+            pageLabel.textContent = `${p.num} / ${TOTAL}`;
+          }
+
+          const step = mode === "spread" ? 2 : 1;
+          const atFirst = currentPage <= 1;
+          const atLast = currentPage + step > TOTAL;
+          prevBtn.disabled = atFirst;
+          tapPrev.disabled = atFirst;
+          nextBtn.disabled = atLast;
+          tapNext.disabled = atLast;
+
+          renderDots();
+          setHash(currentPage);
+        }
+
+        function goTo(pageNum) {
+          currentPage = normalizePage(pageNum);
+          render();
+        }
+
+        function stepNext() {
+          const step = mode === "spread" ? 2 : 1;
+          if (currentPage + step <= TOTAL) {
+            currentPage += step;
+            render();
+          }
+        }
+
+        function stepPrev() {
+          const step = mode === "spread" ? 2 : 1;
+          if (currentPage - step >= 1) {
+            currentPage -= step;
+            render();
+          }
+        }
+
+        nextBtn.addEventListener("click", stepNext);
+        prevBtn.addEventListener("click", stepPrev);
+        tapNext.addEventListener("click", stepNext);
+        tapPrev.addEventListener("click", stepPrev);
+
+        modeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.mode;
+            render();
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (mode === "vertical") return;
+          if (e.key === "ArrowLeft" || e.key === " ") {
+            e.preventDefault();
+            stepNext();
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            stepPrev();
+          }
+        });
+
+        // Touch swipe support (RTL: swipe right -> next page, swipe left -> prev page)
+        let touchStartX = null;
+        stage.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+          },
+          { passive: true }
+        );
+        stage.addEventListener(
+          "touchend",
+          (e) => {
+            if (touchStartX === null || mode === "vertical") return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            touchStartX = null;
+            if (Math.abs(dx) < 42) return;
+            if (dx > 0) stepNext();
+            else stepPrev();
+          },
+          { passive: true }
+        );
+
+        const initial = parseHash();
+        if (initial) currentPage = initial;
+        render();
+      })();
+    </script>
+  </body>
+</html>

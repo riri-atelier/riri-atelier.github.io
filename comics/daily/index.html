@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>日々の投稿漫画｜Riri Atelier</title>
+    <meta
+      name="description"
+      content="りり（@riri_arekore）の日々の試行錯誤や小道具づくりのきっかけを描いた、絵本・手描き鉛筆調の短編漫画まとめ。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="日々の投稿漫画｜Riri Atelier" />
+    <meta
+      property="og:description"
+      content="AIとの試行錯誤や小さな道具づくりのきっかけを描いた、絵本調の1〜4ページ漫画まとめ。"
+    />
+    <meta property="og:url" content="https://riri-atelier.github.io/comics/daily/" />
+    <meta property="og:image" content="https://riri-atelier.github.io/assets/ogp.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="../../favicon.png" />
+    <style>
+      :root {
+        --bg: #f7f4f0;
+        --bg-soft: #efeae4;
+        --card: #fffdfa;
+        --ink: #332d2b;
+        --ink-soft: #5f5550;
+        --ink-muted: #7f746d;
+        --accent: #1d8e94;
+        --accent-soft: #e6f5f5;
+        --border: #e6dfd6;
+        --shadow: 0 10px 28px rgba(51, 45, 43, 0.06);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+          "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "BIZ UDPGothic",
+          "Noto Sans JP", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.75;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px 18px 64px;
+      }
+
+      .crumb {
+        font-size: 13px;
+        color: var(--ink-muted);
+        margin-bottom: 16px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .crumb a {
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+
+      .head-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px 28px;
+        box-shadow: var(--shadow);
+        margin-bottom: 28px;
+      }
+
+      .kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin: 0 0 6px;
+      }
+
+      .head-card h1 {
+        margin: 0 0 8px;
+        font-size: 25px;
+      }
+
+      .head-card p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--ink-soft);
+      }
+
+      .comic-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .comic-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .thumb-btn {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        background: var(--bg-soft);
+        cursor: zoom-in;
+        display: block;
+        width: 100%;
+        position: relative;
+      }
+
+      .thumb-btn img {
+        width: 100%;
+        display: block;
+      }
+
+      .page-pill {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        background: rgba(51, 45, 43, 0.78);
+        color: #fffdfa;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .comic-body {
+        padding: 16px 18px 20px;
+      }
+
+      .comic-meta {
+        font-size: 12px;
+        color: var(--ink-muted);
+        margin: 0 0 4px;
+      }
+
+      .comic-body h2 {
+        margin: 0 0 6px;
+        font-size: 16.5px;
+        line-height: 1.45;
+      }
+
+      .comic-body p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+
+      footer {
+        margin-top: 38px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      /* Lightbox with RTL spread support */
+      dialog.viewer {
+        border: 0;
+        border-radius: 14px;
+        padding: 14px;
+        background: var(--card);
+        color: var(--ink);
+        max-width: 94%;
+        width: 960px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      }
+
+      dialog.viewer::backdrop {
+        background: rgba(34, 29, 27, 0.74);
+      }
+
+      .viewer-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+
+      .viewer-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .viewer-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .viewer-btn {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 5px 11px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .viewer-btn.is-active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .viewer-btn:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+
+      .viewer-stage {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #2b2725;
+        padding: 12px;
+        border-radius: 10px;
+      }
+
+      .viewer-pages {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        max-width: 100%;
+      }
+
+      .viewer-pages img {
+        display: block;
+        max-height: 760px;
+        width: auto;
+        max-width: 100%;
+        border-radius: 4px;
+        background: #ffffff;
+      }
+
+      .viewer-pages.is-spread img {
+        max-width: 49%;
+      }
+
+      @media (max-width: 680px) {
+        .comic-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="crumb" aria-label="パンくずリスト">
+        <a href="../../index.html">Riri Atelier</a>
+        <span>/</span>
+        <span>日々の投稿漫画</span>
+      </nav>
+
+      <header class="head-card">
+        <p class="kicker">Daily Short Comics</p>
+        <h1>日々の投稿漫画</h1>
+        <p>
+          X（<a href="https://x.com/riri_arekore" target="_blank" rel="noopener noreferrer">@riri_arekore</a>）で投稿している、絵本・手描き鉛筆調の1〜4ページ漫画です。<br />
+          タップすると拡大表示でき、2ページ以上の作品はPCでは見開き（右→左）でも読めます。
+        </p>
+      </header>
+
+      <section class="comic-grid" aria-label="漫画一覧">
+        <article class="comic-card">
+          <button
+            type="button"
+            class="thumb-btn"
+            data-gallery='["../../assets/comic-02-p1.webp"]'
+            data-title="#02 完璧な下書きを、最後の手直しで台無しにした話"
+            aria-label="#02 を拡大表示"
+          >
+            <img
+              src="../../assets/comic-02-p1.webp"
+              alt="AIの下書きを最後の手直しと音声入力で台無しにして打ちひしがれ、送信ボタン横で見張る道具を作ろうと決意する5コマ漫画"
+              width="1024"
+              height="1536"
+            />
+            <span class="page-pill">全1ページ・タップで読む</span>
+          </button>
+          <div class="comic-body">
+            <p class="comic-meta">2026-12-29 ／ Kikara 誕生メモ</p>
+            <h2>完璧な下書きを、最後の手直しで台無しにした話</h2>
+            <p>AIが整えてくれたメールに少し手直しと音声入力を足したら、曜日ズレと謎の誤変換をやらかした話。</p>
+          </div>
+        </article>
+
+        <article class="comic-card">
+          <button
+            type="button"
+            class="thumb-btn"
+            data-gallery='["../../assets/comic-01-p1.webp","../../assets/comic-01-p2.webp"]'
+            data-title="#01 動き出し10秒で、はい休憩"
+            aria-label="#01 を拡大表示"
+          >
+            <img
+              src="../../assets/comic-01-p1.webp"
+              alt="平屋の広縁でお留守番のローカルAIが、動き出しの一瞬の発熱で安全装置に止められ続ける絵本調の漫画1ページ目"
+              width="1024"
+              height="1536"
+            />
+            <span class="page-pill">全2ページ・見開き対応</span>
+          </button>
+          <div class="comic-body">
+            <p class="comic-meta">2026-12-29 ／ お留守番ローカルAI小話</p>
+            <h2>動き出し10秒で、はい休憩</h2>
+            <p>温度の安全装置をつけたら、気合を入れすぎて動き出しの一瞬の発熱で毎回90秒冷却に入っていた話。</p>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        <p><a href="../../index.html">← アトリエの玄関へ戻る</a></p>
+        <p>© 2026 Riri Atelier</p>
+      </footer>
+    </main>
+
+    <dialog class="viewer" id="viewer" aria-label="漫画ビューア">
+      <div class="viewer-bar">
+        <p class="viewer-title" id="viewerTitle"></p>
+        <div class="viewer-actions">
+          <button type="button" class="viewer-btn" id="viewerSpread">見開き</button>
+          <button type="button" class="viewer-btn" id="viewerNext">← 次へ</button>
+          <span id="viewerCount" style="font-size: 12.5px; color: #7f746d;"></span>
+          <button type="button" class="viewer-btn" id="viewerPrev">前へ →</button>
+          <button type="button" class="viewer-btn" id="viewerClose">閉じる</button>
+        </div>
+      </div>
+      <div class="viewer-stage">
+        <div class="viewer-pages" id="viewerPages"></div>
+      </div>
+    </dialog>
+
+    <script>
+      (() => {
+        const dialog = document.getElementById("viewer");
+        const pagesEl = document.getElementById("viewerPages");
+        const titleEl = document.getElementById("viewerTitle");
+        const countEl = document.getElementById("viewerCount");
+        const spreadBtn = document.getElementById("viewerSpread");
+        const nextBtn = document.getElementById("viewerNext");
+        const prevBtn = document.getElementById("viewerPrev");
+        const closeBtn = document.getElementById("viewerClose");
+
+        let items = [];
+        let index = 0;
+        let spreadMode = false;
+
+        function render() {
+          const multi = items.length > 1;
+          const useSpread = multi && spreadMode;
+          spreadBtn.hidden = !multi;
+          spreadBtn.classList.toggle("is-active", useSpread);
+          nextBtn.hidden = !multi;
+          prevBtn.hidden = !multi;
+          countEl.hidden = !multi;
+
+          pagesEl.innerHTML = "";
+          pagesEl.classList.toggle("is-spread", useSpread);
+
+          if (useSpread) {
+            if (index % 2 === 1) index -= 1;
+            const rightSrc = items[index];
+            const leftSrc = items[index + 1];
+            if (leftSrc) {
+              const lImg = document.createElement("img");
+              lImg.src = leftSrc;
+              lImg.alt = `${titleEl.textContent} (${index + 2}/${items.length})`;
+              pagesEl.appendChild(lImg);
+            }
+            const rImg = document.createElement("img");
+            rImg.src = rightSrc;
+            rImg.alt = `${titleEl.textContent} (${index + 1}/${items.length})`;
+            pagesEl.appendChild(rImg);
+            countEl.textContent = leftSrc ? `${index + 1}–${index + 2} / ${items.length}` : `${index + 1} / ${items.length}`;
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index + 2 >= items.length;
+          } else {
+            const img = document.createElement("img");
+            img.src = items[index];
+            img.alt = `${titleEl.textContent} (${index + 1}/${items.length})`;
+            pagesEl.appendChild(img);
+            if (multi) {
+              countEl.textContent = `${index + 1} / ${items.length}`;
+              prevBtn.disabled = index === 0;
+              nextBtn.disabled = index >= items.length - 1;
+            }
+          }
+        }
+
+        document.querySelectorAll("[data-gallery]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            items = JSON.parse(btn.getAttribute("data-gallery") || "[]");
+            if (!items.length) return;
+            index = 0;
+            spreadMode = items.length > 1 && window.innerWidth >= 760;
+            titleEl.textContent = btn.getAttribute("data-title") || "";
+            render();
+            dialog.showModal();
+          });
+        });
+
+        spreadBtn.addEventListener("click", () => {
+          spreadMode = !spreadMode;
+          render();
+        });
+        nextBtn.addEventListener("click", () => {
+          const step = spreadMode ? 2 : 1;
+          if (index + step < items.length) {
+            index += step;
+            render();
+          }
+        });
+        prevBtn.addEventListener("click", () => {
+          const step = spreadMode ? 2 : 1;
+          if (index - step >= 0) {
+            index -= step;
+            render();
+          }
+        });
+        closeBtn.addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+      })();
+    </script>
+  </body>
+</html>

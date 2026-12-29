@@ -353,7 +353,7 @@
         color: var(--ink-muted);
       }
 
-      /* Comics Shelf */
+      /* Comics Shelf (2 compact entry cards) */
       .comic-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -368,22 +368,26 @@
         box-shadow: var(--shadow);
         display: flex;
         flex-direction: column;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
       }
 
-      .comic-thumb-btn {
-        border: 0;
-        padding: 0;
-        margin: 0;
-        background: var(--bg-soft);
-        cursor: zoom-in;
+      .comic-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px rgba(51, 45, 43, 0.09);
+      }
+
+      .comic-cover-link {
         display: block;
-        width: 100%;
         position: relative;
+        background: var(--bg-soft);
+        overflow: hidden;
       }
 
-      .comic-thumb-btn img {
+      .comic-cover-link img {
         width: 100%;
-        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: top center;
         display: block;
       }
 
@@ -391,7 +395,7 @@
         position: absolute;
         right: 12px;
         bottom: 12px;
-        background: rgba(51, 45, 43, 0.78);
+        background: rgba(51, 45, 43, 0.8);
         color: #fffdfa;
         font-size: 12px;
         font-weight: 600;
@@ -400,7 +404,10 @@
       }
 
       .comic-body {
-        padding: 16px 18px 18px;
+        padding: 18px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
       }
 
       .comic-meta {
@@ -411,14 +418,22 @@
 
       .comic-body h3 {
         margin: 0 0 6px;
-        font-size: 16px;
-        line-height: 1.45;
+        font-size: 18px;
+        line-height: 1.4;
       }
 
       .comic-body p {
-        margin: 0;
+        margin: 0 0 14px;
         font-size: 13.5px;
         color: var(--ink-soft);
+        flex: 1;
+      }
+
+      .comic-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
       }
 
       /* About / Footer */
@@ -646,59 +661,54 @@
         </article>
       </section>
 
-      <!-- 日々の漫画 -->
+      <!-- 漫画の棚（2つの入口） -->
       <section aria-labelledby="comics-heading">
         <div class="section-head">
-          <h2 id="comics-heading">日々の漫画</h2>
+          <h2 id="comics-heading">漫画</h2>
           <span class="section-kicker">Comics</span>
         </div>
 
         <div class="comic-grid">
           <article class="comic-card">
-            <button
-              type="button"
-              class="comic-thumb-btn"
-              data-gallery='["assets/comic-02-p1.webp"]'
-              data-title="#02 完璧な下書きを、最後の手直しで台無しにした話"
-              aria-label="漫画『完璧な下書きを、最後の手直しで台無しにした話』を拡大表示"
-            >
+            <a class="comic-cover-link" href="comics/daily/">
               <img
                 src="assets/comic-02-p1.webp"
-                alt="AIの下書きを最後の手直しと音声入力で台無しにして打ちひしがれ、送信ボタン横で見張る道具を作ろうと決意する5コマ漫画"
+                alt="日々の投稿漫画の表紙イメージ"
                 width="1024"
                 height="1536"
                 loading="lazy"
               />
-              <span class="page-pill">全1ページ・タップで拡大</span>
-            </button>
+              <span class="page-pill">絵本調・全2話</span>
+            </a>
             <div class="comic-body">
-              <p class="comic-meta">2026-12-29 ／ Kikara 誕生メモ</p>
-              <h3>完璧な下書きを、最後の手直しで台無しにした話</h3>
-              <p>AIが整えてくれたメールに少し手直しと音声入力を足したら、曜日ズレと謎の誤変換をやらかした話。</p>
+              <p class="comic-meta">Daily Short Comics</p>
+              <h3>日々の投稿漫画</h3>
+              <p>AIとの試行錯誤や小さな道具づくりのきっかけを、1〜4ページの絵本調漫画にまとめています。</p>
+              <div class="comic-actions">
+                <a class="btn-primary" href="comics/daily/">一覧を見る</a>
+              </div>
             </div>
           </article>
 
           <article class="comic-card">
-            <button
-              type="button"
-              class="comic-thumb-btn"
-              data-gallery='["assets/comic-01-p1.webp","assets/comic-01-p2.webp"]'
-              data-title="#01 動き出し10秒で、はい休憩"
-              aria-label="漫画『動き出し10秒で、はい休憩』を拡大表示"
-            >
+            <a class="comic-cover-link" href="comics/hiraya/ep00.html">
               <img
-                src="assets/comic-01-p1.webp"
-                alt="平屋の広縁でお留守番のローカルAIが、動き出しの一瞬の発熱で安全装置に止められ続ける絵本調の漫画1ページ目"
-                width="1024"
-                height="1536"
+                src="assets/hiraya/ep00/p01.webp"
+                alt="『平屋にすむひと』第0話の表紙イメージ"
+                width="832"
+                height="1248"
                 loading="lazy"
               />
-              <span class="page-pill">全2ページ・タップで読む</span>
-            </button>
+              <span class="page-pill">右開き見開き・全10P</span>
+            </a>
             <div class="comic-body">
-              <p class="comic-meta">2026-12-29 ／ お留守番ローカルAI小話</p>
-              <h3>動き出し10秒で、はい休憩</h3>
-              <p>温度の安全装置をつけたら、気合を入れすぎて動き出しの一瞬の発熱で毎回90秒冷却に入っていた話。</p>
+              <p class="comic-meta">Monochrome Series</p>
+              <h3>平屋にすむひと</h3>
+              <p>誰もいない静かな平屋で過ごす、小さな留守番係と住人たちの日常を描くモノクロ短編漫画です。</p>
+              <div class="comic-actions">
+                <a class="btn-primary" href="comics/hiraya/ep00.html">第0話を読む</a>
+                <a class="btn-secondary" href="comics/hiraya/">作品ページ</a>
+              </div>
             </div>
           </article>
         </div>
