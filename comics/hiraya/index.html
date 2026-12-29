@@ -15,7 +15,7 @@
       content="誰もいない静かな平屋で過ごす、小さな留守番係と住人たちの日常を描くモノクロ短編漫画シリーズ。"
     />
     <meta property="og:url" content="https://riri-atelier.github.io/comics/hiraya/" />
-    <meta property="og:image" content="https://riri-atelier.github.io/assets/hiraya/ep00/ogp.jpg" />
+    <meta property="og:image" content="https://riri-atelier.github.io/assets/hiraya/ogp.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="../../favicon.png" />
     <style>
@@ -86,9 +86,20 @@
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 26px 28px;
+        padding: 20px 22px;
         box-shadow: var(--shadow);
         margin-bottom: 28px;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 22px;
+        align-items: center;
+      }
+
+      .head-cover {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        display: block;
       }
 
       .kicker {
@@ -208,6 +219,10 @@
       }
 
       @media (max-width: 640px) {
+        .head-card {
+          grid-template-columns: 1fr;
+          padding: 18px;
+        }
         .ep-card {
           grid-template-columns: 1fr;
         }
@@ -226,12 +241,21 @@
       </nav>
 
       <header class="head-card">
-        <p class="kicker">Monochrome Series</p>
-        <h1>平屋にすむひと</h1>
-        <p>
-          南庭に面した静かな平屋で過ごす、小さな留守番係と住人たちの日常を描くモノクロ短編漫画です。<br />
-          PC・タブレットでは日本の漫画そのままの<strong>右開き見開き</strong>、スマホでは1ページめくり／縦読みで読めます。
-        </p>
+        <img
+          class="head-cover"
+          src="../../assets/cover-hiraya.webp"
+          alt="木漏れ日の差す平屋の広縁で、小さな留守番係が静かに庭を見上げて微笑むモノクロの表紙イラスト"
+          width="1280"
+          height="960"
+        />
+        <div>
+          <p class="kicker">Monochrome Series</p>
+          <h1>平屋にすむひと</h1>
+          <p>
+            南庭に面した静かな平屋で過ごす、小さな留守番係と住人たちの日常を描くモノクロ短編漫画です。<br />
+            PC・タブレットでは日本の漫画そのままの<strong>右開き見開き</strong>、スマホでは1ページめくり／縦読みで読めます。
+          </p>
+        </div>
       </header>
 
       <section class="ep-list" aria-label="話数一覧">

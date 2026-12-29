@@ -15,7 +15,7 @@
       content="AIとの試行錯誤や小さな道具づくりのきっかけを描いた、絵本調の1〜4ページ漫画まとめ。"
     />
     <meta property="og:url" content="https://riri-atelier.github.io/comics/daily/" />
-    <meta property="og:image" content="https://riri-atelier.github.io/assets/ogp.jpg" />
+    <meta property="og:image" content="https://riri-atelier.github.io/assets/ogp-daily.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="../../favicon.png" />
     <style>
@@ -86,9 +86,20 @@
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 24px 28px;
+        padding: 20px 22px;
         box-shadow: var(--shadow);
         margin-bottom: 28px;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 22px;
+        align-items: center;
+      }
+
+      .head-cover {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        display: block;
       }
 
       .kicker {
@@ -320,6 +331,10 @@
       }
 
       @media (max-width: 680px) {
+        .head-card {
+          grid-template-columns: 1fr;
+          padding: 18px;
+        }
         .comic-grid {
           grid-template-columns: 1fr;
         }
@@ -335,12 +350,21 @@
       </nav>
 
       <header class="head-card">
-        <p class="kicker">Daily Short Comics</p>
-        <h1>日々の投稿漫画</h1>
-        <p>
-          X（<a href="https://x.com/riri_arekore" target="_blank" rel="noopener noreferrer">@riri_arekore</a>）で投稿している、絵本・手描き鉛筆調の1〜4ページ漫画です。<br />
-          タップすると拡大表示でき、2ページ以上の作品は <strong>縦読み・見開き・1ページ</strong> を切り替えて読めます。
-        </p>
+        <img
+          class="head-cover"
+          src="../../assets/cover-daily.webp"
+          alt="平屋の広縁でりりと小さな住人が座卓を囲んでメモを覗き込む、絵本調の表紙イラスト"
+          width="1280"
+          height="960"
+        />
+        <div>
+          <p class="kicker">Daily Short Comics</p>
+          <h1>日々の投稿漫画</h1>
+          <p>
+            X（<a href="https://x.com/riri_arekore" target="_blank" rel="noopener noreferrer">@riri_arekore</a>）で投稿している、絵本・手描き鉛筆調の1〜4ページ漫画です。<br />
+            タップすると拡大表示でき、2ページ以上の作品は <strong>縦読み・見開き・1ページ</strong> を切り替えて読めます。
+          </p>
+        </div>
       </header>
 
       <section class="comic-grid" aria-label="漫画一覧">
