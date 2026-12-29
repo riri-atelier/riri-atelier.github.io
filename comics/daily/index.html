@@ -184,7 +184,7 @@
         color: var(--ink-muted);
       }
 
-      /* Lightbox with RTL spread support */
+      /* Lightbox with Spread / Single / Vertical Scroll support */
       dialog.viewer {
         border: 0;
         border-radius: 14px;
@@ -193,7 +193,14 @@
         color: var(--ink);
         max-width: 94%;
         width: 960px;
+        max-height: 92%;
+        overflow: hidden;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      }
+
+      dialog.viewer[open] {
+        display: flex;
+        flex-direction: column;
       }
 
       dialog.viewer::backdrop {
@@ -207,6 +214,7 @@
         gap: 10px;
         margin-bottom: 12px;
         flex-wrap: wrap;
+        flex-shrink: 0;
       }
 
       .viewer-title {
@@ -222,6 +230,31 @@
         flex-wrap: wrap;
       }
 
+      .mode-group {
+        display: inline-flex;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 2px;
+        gap: 2px;
+      }
+
+      .mode-btn {
+        border: 0;
+        background: transparent;
+        color: var(--ink-soft);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .mode-btn[aria-pressed="true"] {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
       .viewer-btn {
         border: 1px solid var(--border);
         background: var(--bg);
@@ -233,12 +266,6 @@
         cursor: pointer;
       }
 
-      .viewer-btn.is-active {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #ffffff;
-      }
-
       .viewer-btn:disabled {
         opacity: 0.42;
         cursor: default;
@@ -247,10 +274,12 @@
       .viewer-stage {
         display: flex;
         justify-content: center;
-        align-items: center;
+        align-items: flex-start;
         background: #2b2725;
         padding: 12px;
         border-radius: 10px;
+        overflow-y: auto;
+        flex: 1 1 auto;
       }
 
       .viewer-pages {
@@ -273,6 +302,23 @@
         max-width: 49%;
       }
 
+      .viewer-pages.is-vertical {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+      }
+
+      .viewer-pages.is-vertical img {
+        max-height: none;
+        width: 100%;
+        max-width: 680px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
       @media (max-width: 680px) {
         .comic-grid {
           grid-template-columns: 1fr;
@@ -293,7 +339,7 @@
         <h1>日々の投稿漫画</h1>
         <p>
           X（<a href="https://x.com/riri_arekore" target="_blank" rel="noopener noreferrer">@riri_arekore</a>）で投稿している、絵本・手描き鉛筆調の1〜4ページ漫画です。<br />
-          タップすると拡大表示でき、2ページ以上の作品はPCでは見開き（右→左）でも読めます。
+          タップすると拡大表示でき、2ページ以上の作品は <strong>縦読み・見開き・1ページ</strong> を切り替えて読めます。
         </p>
       </header>
 
@@ -335,7 +381,7 @@
               width="1024"
               height="1536"
             />
-            <span class="page-pill">全2ページ・見開き対応</span>
+            <span class="page-pill">全2ページ・縦読み／見開き対応</span>
           </button>
           <div class="comic-body">
             <p class="comic-meta">2026-12-29 ／ お留守番ローカルAI小話</p>
@@ -355,14 +401,18 @@
       <div class="viewer-bar">
         <p class="viewer-title" id="viewerTitle"></p>
         <div class="viewer-actions">
-          <button type="button" class="viewer-btn" id="viewerSpread">見開き</button>
+          <div class="mode-group" id="viewerModes" role="group" aria-label="表示モード切替">
+            <button type="button" class="mode-btn" data-mode="vertical" aria-pressed="true">縦読み</button>
+            <button type="button" class="mode-btn" data-mode="spread" aria-pressed="false">見開き</button>
+            <button type="button" class="mode-btn" data-mode="single" aria-pressed="false">1ページ</button>
+          </div>
           <button type="button" class="viewer-btn" id="viewerNext">← 次へ</button>
           <span id="viewerCount" style="font-size: 12.5px; color: #7f746d;"></span>
           <button type="button" class="viewer-btn" id="viewerPrev">前へ →</button>
           <button type="button" class="viewer-btn" id="viewerClose">閉じる</button>
         </div>
       </div>
-      <div class="viewer-stage">
+      <div class="viewer-stage" id="viewerStage">
         <div class="viewer-pages" id="viewerPages"></div>
       </div>
     </dialog>
@@ -370,31 +420,50 @@
     <script>
       (() => {
         const dialog = document.getElementById("viewer");
+        const stageEl = document.getElementById("viewerStage");
         const pagesEl = document.getElementById("viewerPages");
         const titleEl = document.getElementById("viewerTitle");
         const countEl = document.getElementById("viewerCount");
-        const spreadBtn = document.getElementById("viewerSpread");
+        const modesEl = document.getElementById("viewerModes");
+        const modeBtns = Array.from(modesEl.querySelectorAll(".mode-btn"));
         const nextBtn = document.getElementById("viewerNext");
         const prevBtn = document.getElementById("viewerPrev");
         const closeBtn = document.getElementById("viewerClose");
 
         let items = [];
         let index = 0;
-        let spreadMode = false;
+        let mode = "vertical"; // vertical | spread | single
 
         function render() {
           const multi = items.length > 1;
-          const useSpread = multi && spreadMode;
-          spreadBtn.hidden = !multi;
-          spreadBtn.classList.toggle("is-active", useSpread);
-          nextBtn.hidden = !multi;
-          prevBtn.hidden = !multi;
-          countEl.hidden = !multi;
+          modesEl.hidden = !multi;
+          const activeMode = multi ? mode : "single";
+
+          modeBtns.forEach((btn) => {
+            btn.setAttribute("aria-pressed", String(btn.dataset.mode === activeMode));
+          });
+
+          const showPager = multi && activeMode !== "vertical";
+          nextBtn.hidden = !showPager;
+          prevBtn.hidden = !showPager;
+          countEl.hidden = !showPager;
 
           pagesEl.innerHTML = "";
-          pagesEl.classList.toggle("is-spread", useSpread);
+          pagesEl.classList.toggle("is-spread", activeMode === "spread");
+          pagesEl.classList.toggle("is-vertical", activeMode === "vertical");
+          stageEl.scrollTop = 0;
 
-          if (useSpread) {
+          if (activeMode === "vertical") {
+            items.forEach((src, i) => {
+              const img = document.createElement("img");
+              img.src = src;
+              img.alt = `${titleEl.textContent} (${i + 1}/${items.length})`;
+              pagesEl.appendChild(img);
+            });
+            return;
+          }
+
+          if (activeMode === "spread") {
             if (index % 2 === 1) index -= 1;
             const rightSrc = items[index];
             const leftSrc = items[index + 1];
@@ -411,16 +480,17 @@
             countEl.textContent = leftSrc ? `${index + 1}–${index + 2} / ${items.length}` : `${index + 1} / ${items.length}`;
             prevBtn.disabled = index === 0;
             nextBtn.disabled = index + 2 >= items.length;
-          } else {
-            const img = document.createElement("img");
-            img.src = items[index];
-            img.alt = `${titleEl.textContent} (${index + 1}/${items.length})`;
-            pagesEl.appendChild(img);
-            if (multi) {
-              countEl.textContent = `${index + 1} / ${items.length}`;
-              prevBtn.disabled = index === 0;
-              nextBtn.disabled = index >= items.length - 1;
-            }
+            return;
+          }
+
+          const img = document.createElement("img");
+          img.src = items[index];
+          img.alt = `${titleEl.textContent} (${index + 1}/${items.length})`;
+          pagesEl.appendChild(img);
+          if (multi) {
+            countEl.textContent = `${index + 1} / ${items.length}`;
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index >= items.length - 1;
           }
         }
 
@@ -429,26 +499,29 @@
             items = JSON.parse(btn.getAttribute("data-gallery") || "[]");
             if (!items.length) return;
             index = 0;
-            spreadMode = items.length > 1 && window.innerWidth >= 760;
+            mode = "vertical";
             titleEl.textContent = btn.getAttribute("data-title") || "";
             render();
             dialog.showModal();
           });
         });
 
-        spreadBtn.addEventListener("click", () => {
-          spreadMode = !spreadMode;
-          render();
+        modeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mode = btn.dataset.mode;
+            render();
+          });
         });
+
         nextBtn.addEventListener("click", () => {
-          const step = spreadMode ? 2 : 1;
+          const step = mode === "spread" ? 2 : 1;
           if (index + step < items.length) {
             index += step;
             render();
           }
         });
         prevBtn.addEventListener("click", () => {
-          const step = spreadMode ? 2 : 1;
+          const step = mode === "spread" ? 2 : 1;
           if (index - step >= 0) {
             index -= step;
             render();
