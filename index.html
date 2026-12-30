@@ -202,53 +202,56 @@
         font-weight: 700;
       }
 
-      /* Tool Card */
+      /* Tool Card (compact logo + summary layout) */
       .tool-card {
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: var(--radius-lg);
-        padding: 24px;
+        padding: 22px 24px;
         box-shadow: var(--shadow);
         display: grid;
-        grid-template-columns: 1.05fr 1fr;
-        gap: 24px;
-        align-items: center;
+        grid-template-columns: 84px 1fr;
+        gap: 20px;
+        align-items: start;
       }
 
-      .tool-media {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .shot-btn {
-        display: block;
-        width: 100%;
-        padding: 0;
+      .tool-logo-box {
+        width: 84px;
+        height: 84px;
+        border-radius: 18px;
         border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        overflow: hidden;
-        background: var(--bg-soft);
-        cursor: zoom-in;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        background: #f2fbfb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        flex-shrink: 0;
       }
 
-      .shot-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(51, 45, 43, 0.09);
-      }
-
-      .shot-btn img {
-        width: 100%;
-        height: auto;
+      .tool-logo-box img {
+        width: 62px;
+        height: 62px;
         display: block;
       }
 
-      .shot-caption {
-        margin: 0;
-        font-size: 12px;
-        color: var(--ink-muted);
-        text-align: center;
+      .btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .btn-action:hover {
+        border-color: var(--accent-bright);
+        color: var(--accent);
       }
 
       .tool-badge-row {
@@ -539,7 +542,18 @@
         }
         .tool-card {
           grid-template-columns: 1fr;
+          gap: 14px;
           padding: 18px;
+        }
+        .tool-logo-box {
+          width: 68px;
+          height: 68px;
+          border-radius: 14px;
+          padding: 8px;
+        }
+        .tool-logo-box img {
+          width: 50px;
+          height: 50px;
         }
         .comic-grid {
           grid-template-columns: 1fr;
@@ -595,40 +609,32 @@
         </div>
 
         <article class="tool-card">
-          <div class="tool-media">
-            <button
-              type="button"
-              class="shot-btn"
-              data-gallery='["assets/kikara-hero.webp","assets/kikara-detail.webp"]'
-              data-title="Kikara v1.0 動作イメージ"
-              aria-label="Kikara の動作イメージを拡大表示"
-            >
-              <img
-                src="assets/kikara-hero.webp"
-                alt="Kikara v1.0 の動作画面。メール本文の曜日ズレを送信ボタンの横に小さく表示している。"
-                width="1280"
-                height="800"
-              />
-            </button>
-            <p class="shot-caption">画像クリックで拡大・詳細画面（2枚）を見られます</p>
+          <div class="tool-logo-box">
+            <img
+              src="assets/kikara-logo.png"
+              alt="Kikara のロゴ"
+              width="128"
+              height="128"
+            />
           </div>
 
           <div class="tool-info">
             <div class="tool-badge-row">
               <span class="tag tag-warm">Firefox 公開中</span>
+              <span class="tag">Thunderbird 公開準備中</span>
               <span class="tag">無料</span>
               <span class="tag">AI不使用</span>
-              <span class="tag">100%ローカル動作</span>
+              <span class="tag">100%ローカル</span>
             </div>
             <h3>Kikara（キカラ）</h3>
-            <p class="tool-sub">メール送信前の曜日ズレ・不適切語ポカヨケ拡張機能</p>
+            <p class="tool-sub">メール送信前の曜日ズレ・不適切語ポカヨケ</p>
             <p class="tool-desc">
-              「猿も木から落ちる」うっかりを編集中にそっと知らせる、ゼロ・ノイズ設計の小さな拡張機能です。
+              「猿も木から落ちる」うっかりを静かに防ぐ、ゼロ・ノイズ設計の小さな拡張機能・アドオンです。
             </p>
             <ul class="tool-points">
-              <li>問題がなければ完全無音。送信クリック自体は邪魔しません</li>
-              <li>日付と曜日のズレ・ありえない日付・不適切語をローカル検知</li>
-              <li>メール本文や宛先を外部サーバーへ一切送信しません（Gmail対応）</li>
+              <li><strong>問題がなければ完全無音</strong>。普段の送信操作を邪魔しません</li>
+              <li><strong>日付と曜日のズレ・ありえない日付・不適切語や登録NGワード</strong>をローカル検知（Firefox / Gmail は送信ボタン横に小さく表示、Thunderbird は送信前に確認ウィンドウを表示）</li>
+              <li>メール本文や宛先を外部サーバーへ一切送信しません</li>
             </ul>
             <div class="cta-row">
               <a
@@ -639,6 +645,14 @@
               >
                 Firefox Add-ons で入れる
               </a>
+              <button
+                type="button"
+                class="btn-action"
+                data-gallery='["assets/kikara-hero.webp","assets/kikara-detail.webp"]'
+                data-title="Kikara v1.0 動作イメージ（ブラウザ版）"
+              >
+                画面イメージを見る
+              </button>
               <a
                 class="btn-secondary"
                 href="https://riri-atelier.github.io/kikara/privacy-policy.html"
@@ -656,7 +670,6 @@
                 GitHub
               </a>
             </div>
-            <p class="tool-note">※ Thunderbird 版・Chrome 版も準備中です。</p>
           </div>
         </article>
       </section>
